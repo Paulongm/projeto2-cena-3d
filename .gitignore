@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+
+# C++ build artifacts
+*.o
+C++/t2
+C++/t3
+C++/projeto2
+
+# IDE
+.vscode/
