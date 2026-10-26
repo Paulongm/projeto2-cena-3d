@@ -1,8 +1,9 @@
 
 TARGET2 = t2
 TARGET3 = t3
+TARGET_P2 = projeto2
 
-all: $(TARGET2) $(TARGET3)
+all: $(TARGET2) $(TARGET3) $(TARGET_P2)
 
 INC = -I. -I/opt/homebrew/include
 LIB = -L. -L/opt/homebrew/lib
@@ -33,6 +34,7 @@ CORE_SRC = \
   arcball.cpp \
   light.cpp \
   pointlight.cpp \
+  spotlight.cpp \
   directionallight.cpp \
   material.cpp \
   colormaterial.cpp \
@@ -80,11 +82,17 @@ main_2d.o: main_2d.cpp
 main_3d.o: main_3d.cpp
 	$(CPP) $(INC) $(CPPFLAGS) -c $< -o $@
 
+main_projeto2.o: main_projeto2.cpp
+	$(CPP) $(INC) $(CPPFLAGS) -c $< -o $@
+
 $(TARGET2): $(CORE_OBJ) main_2d.o Makefile
 	$(CPP) $(LIB) -o $@ $(CORE_OBJ) main_2d.o $(LDFLAGS)
 
 $(TARGET3): $(CORE_OBJ) main_3d.o Makefile
 	$(CPP) $(LIB) -o $@ $(CORE_OBJ) main_3d.o $(LDFLAGS)
 
+$(TARGET_P2): $(CORE_OBJ) main_projeto2.o Makefile
+	$(CPP) $(LIB) -o $@ $(CORE_OBJ) main_projeto2.o $(LDFLAGS)
+
 clean:
-	rm -f $(TARGET2) $(TARGET3) $(CORE_OBJ) $(LUXOR_OBJ) main_2d.o main_3d.o
+	rm -f $(TARGET2) $(TARGET3) $(TARGET_P2) $(CORE_OBJ) $(LUXOR_OBJ) main_2d.o main_3d.o main_projeto2.o
